@@ -22,7 +22,7 @@ El programa implementa backtracking siguiendo la estructura del pseudocódigo vi
 
 Condiciones de Poda
 
-Para que el programa termine en tiempo razonable, implemente tres validaciones en la función `isValid()`:
+Para que el programa termine en tiempo razonable, implemente tres validaciones en la función `esValido()`:
 
 - Poda por fila: Verifica que el número no exista en la misma fila
 - Poda por columna: Verifica que el número no exista en la misma columna
