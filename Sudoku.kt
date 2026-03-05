@@ -6,6 +6,7 @@ fun main(args: Array<String>) {
     
     val boardInput = args[0]
     
+    // Validar entrada
     if (boardInput.length != 81 || !boardInput.all { it.isDigit() }) {
         println("NOSOLUTION")
         return
@@ -13,6 +14,7 @@ fun main(args: Array<String>) {
     
     val board = boardInput.toCharArray()
     
+    // Sols = BT(Primero(P))
     val sols = BT(Primero(board))
     
     if (sols.isNotEmpty()) {
@@ -37,8 +39,8 @@ fun BT(v: Estado): List<CharArray> {
         return sols
     }
     
-    // for a in ObtenirAcciones(v) do
-    for (a in ObtenirAcciones(v)) {
+    // for a in ObtenerAcciones(v) do
+    for (a in ObtenerAcciones(v)) {
         // v' = Aplicar(v, a)
         val vPrima = Aplicar(v, a)
         
@@ -64,8 +66,8 @@ fun EsSolucion(estado: Estado): Boolean {
     return estado.posicion == 81 || !estado.board.contains('0')
 }
 
-// ObtenirAcciones: Acciones aplicables en estado actual
-fun ObtenirAcciones(estado: Estado): List<Char> {
+// ObtenerAcciones: Acciones aplicables en estado actual
+fun ObtenerAcciones(estado: Estado): List<Char> {
     val acciones = mutableListOf<Char>()
     
     // Si ya terminamos, no hay acciones
